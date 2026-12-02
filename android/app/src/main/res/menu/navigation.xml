@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_monitor" android:icon="@drawable/ic_monitor" android:title="监测" />
+    <item android:id="@+id/nav_vision" android:icon="@drawable/ic_vision" android:title="感知" />
+    <item android:id="@+id/nav_assistant" android:icon="@drawable/ic_assistant" android:title="助手" />
+    <item android:id="@+id/nav_records" android:icon="@drawable/ic_records" android:title="记录" />
+    <item android:id="@+id/nav_devices" android:icon="@drawable/ic_devices" android:title="设备" />
+</menu>

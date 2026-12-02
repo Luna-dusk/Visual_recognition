@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6f3">
+<title>视觉工作台 · RGB / 热成像</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f3;--surface:#fff;--ink:#202925;--muted:#7b847f;--line:#e5e9e2;--green:#254c3e;--lime:#d1f184;font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit}[hidden]{display:none!important}svg{width:20px;height:20px;flex-shrink:0}button,select{outline-offset:4px}button:focus-visible,select:focus-visible{outline:2px solid var(--green)}button{cursor:pointer;transition:background .16s,border-color .16s,transform .16s}button:hover:not(:disabled){transform:translateY(-1px)}button:disabled{opacity:.4;cursor:default}main{max-width:1280px;margin:auto;padding:28px 36px 22px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:14px;align-items:center}.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--green);color:var(--lime)}.brand-mark svg{width:25px;height:25px}h1{font-size:22px;font-weight:650;letter-spacing:-.5px;margin:0}.subtitle{margin:5px 0 0;font-size:12px;color:var(--muted)}.device-tag{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:11px;letter-spacing:.6px;color:#606d64;background:var(--surface)}.device-tag svg{width:15px;height:15px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 17px}.section-heading h2{font-size:17px;font-weight:600;margin:0}.section-heading p{font-size:12px;margin:6px 0 0;color:var(--muted)}.network{display:flex;align-items:center;gap:7px;color:#5c7264;font-size:11px}.network svg{width:15px;height:15px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:20px;align-items:stretch}.preview-card{align-self:start;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 24px #23382a04}.preview-toolbar{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;gap:12px}.feed-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600}.feed-title svg{width:17px;height:17px;color:#6c786f}.source-badge{font-size:10px;font-weight:500;background:#edf3e8;color:#496044;border-radius:5px;padding:4px 7px;letter-spacing:.2px}.ghost{display:flex;align-items:center;gap:6px;border:0;padding:5px 0;background:none;color:#7a827c;font-size:11px}.ghost svg{width:15px;height:15px}.viewer{position:relative;width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#111918;background-image:radial-gradient(#ffffff09 1px,transparent 1px);background-size:22px 22px}.viewer img,.viewer canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.viewer img{font-size:0;color:transparent}.viewer img:not([src]){visibility:hidden}.viewer canvas{image-rendering:pixelated}.placeholder{position:absolute;z-index:2;max-width:85%;margin:0;text-align:center;color:#b3c1ba;font-size:13px;line-height:1.7;background:#111918e8;padding:15px 24px;border-radius:15px;pointer-events:none}.placeholder::before{content:"";display:block;width:48px;height:48px;margin:0 auto 13px;border:1px solid #466057;border-radius:13px;background:#243c3255 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8cfb5' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='14' rx='3'/%3E%3Cpath d='m8 6 1.5-3h5L16 6'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/26px no-repeat}.viewer::after{content:"";position:absolute;inset:18px;border:1px solid #ffffff06;border-radius:6px;pointer-events:none}.status-strip{display:flex;align-items:flex-start;gap:9px;padding:13px 18px;min-height:43px;border-top:1px solid var(--line);background:#fcfdfb}.status-dot{width:6px;height:6px;margin-top:6px;border-radius:100%;background:#8ca18d;flex-shrink:0}#message{font-size:11px;color:#7a857c;line-height:1.7;overflow-wrap:anywhere}.sidebar{display:flex;flex-direction:column;gap:14px}.sidebar>.panel:first-child{display:flex;flex-direction:column;flex:2;justify-content:space-between}.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px}.panel-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin:0 0 17px}.panel-title svg{width:16px;height:16px;color:#6b7c6e}.field{display:block;margin-bottom:16px}.field-label{display:flex;align-items:center;justify-content:space-between;color:#6a766d;font-size:11px;margin-bottom:9px}.field-label small{font-size:9px;font-weight:500;color:#9ca69e}.field select{display:block;appearance:none;width:100%;padding:12px 33px 12px 12px;border:1px solid #dce4d7;border-radius:9px;background:#f8faf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23627161' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 10px center/16px no-repeat;font-size:12px;font-weight:550;color:#344537;cursor:pointer}.source-field select{background-color:#f0f5e9;border-color:#d4dfc6}.actions{border-top:1px solid var(--line);padding-top:16px}.playback{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action-button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 7px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;color:#435046;font-size:11px;font-weight:550;min-height:39px}.action-button svg{width:15px;height:15px}.action-button.primary{background:var(--lime);border-color:var(--lime);color:#2b421f}.action-button.primary:hover:not(:disabled){background:#c6e974}.save-button{width:100%;margin-top:9px;background:#f8faf6}.save-note{text-align:center;margin:10px 0 0;color:#9aa399;font-size:10px}.device-panel{padding:20px 17px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.device-panel .device-row{margin:0}.device-panel .help-note{padding:14px 0 0;border-top:1px solid var(--line);margin-top:4px}.device-panel .panel-title{margin-bottom:12px}.device-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;margin:8px 0;color:#8b958c}.device-row strong{font-size:11px;font-weight:550;color:#515e52;font-variant-numeric:tabular-nums}.help-note{font-size:11px;line-height:1.8;color:#909b90;padding:0 6px;margin:1px 0 0;display:flex;align-items:flex-start;gap:7px}.help-note svg{width:14px;height:14px;margin-top:3px}.thermal-scale{padding-top:1px;margin:0 0 21px}.scale-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#6a766d;margin:0 0 10px}.scale-title small{color:#97a18f;font-size:9px}.scale-bar{height:7px;border-radius:5px;background:linear-gradient(90deg,#000040,#0060ff,#00ffff,#ffff00,#ff0000)}.scale-values{display:flex;justify-content:space-between;font-size:10px;color:#778271;margin-top:8px;font-variant-numeric:tabular-nums}.details{display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:13px;margin-top:18px}.metric{padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;min-height:87px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}.metric-label{font-size:10px;color:#8b968b;display:flex;align-items:center;gap:7px}.metric-label::before{content:"";width:4px;height:4px;background:#b9c8ab;border-radius:2px}.metric-value{display:block;font-size:12px;color:#4b5a4d;font-weight:550;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;gap:16px;margin-top:21px;font-size:10px;line-height:1.8;color:#a2aaa0}.footer-mark{display:flex;align-items:center;gap:5px;white-space:nowrap}.footer-mark::before{content:"";width:5px;height:5px;border-radius:50%;background:#a1b493}.viewer:fullscreen{width:100vw;height:100vh;max-height:none;min-height:0;border-radius:0;aspect-ratio:auto;background:#090e0c;background-image:none}.viewer:fullscreen::after{display:none}
+@media(max-width:1080px){main{padding:24px}.workspace{grid-template-columns:1fr;gap:15px}.sidebar{display:grid;grid-template-columns:1.3fr 1fr}.help-note{grid-column:1/-1}.panel{padding:17px}.details{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){main{padding:20px 16px}.topbar{padding-bottom:17px;gap:10px}.brand{gap:10px}.brand-mark{width:38px;height:38px;border-radius:11px}h1{font-size:18px}.subtitle{font-size:10px}.device-tag{padding:8px;font-size:9px}.device-tag svg{display:none}.section-heading{margin-top:20px}.section-heading h2{font-size:15px}.section-heading p{font-size:11px}.network{font-size:10px}.workspace{grid-template-columns:1fr}.viewer{max-height:none;min-height:0}.sidebar{display:flex;gap:12px}.panel-title{margin-bottom:17px}.sidebar>.panel:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.sidebar>.panel:first-child>.panel-title,.sidebar>.panel:first-child>.actions,.sidebar>.panel:first-child>.thermal-scale{grid-column:1/-1}.sidebar .field{margin-bottom:17px;grid-column:1/-1}.sidebar .source-field{grid-column:1/-1}.playback{grid-template-columns:1fr 1fr}.save-button{padding:11px}.device-panel,.help-note{display:none}.details{gap:10px;margin-top:14px}.metric{padding:13px;min-height:82px}.metric-value{font-size:11px}footer{margin-top:17px;font-size:9px}.footer-mark{display:none}.preview-toolbar{padding:12px 14px}.status-strip{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover:not(:disabled){transform:none}}
+.action-panel{padding:14px;border:1px solid #d4dfc6;border-radius:10px;background:#f4f8ee;margin-bottom:16px}.action-panel strong{display:block;font-size:22px;color:var(--green);margin:6px 0}.action-panel p{font-size:11px;color:#6a766d;line-height:1.7;margin:5px 0}.field input{width:100%;padding:10px;border:1px solid #dce4d7;border-radius:9px;font:inherit;font-size:11px}.viewer #action-overlay{pointer-events:none;image-rendering:auto}
+.assistant{margin-top:26px}
+.chat-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 24px #23382a04}
+.chat-log{max-height:380px;min-height:158px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fcfdfb}
+.chat-empty{margin:auto;text-align:center;color:#9aa69b;font-size:12px;line-height:1.9;padding:26px 12px}
+.chat-row{display:flex;gap:8px;align-items:flex-start}
+.chat-row.user{justify-content:flex-end}
+.chat-bubble{max-width:min(78%,720px);padding:10px 13px;border-radius:13px;font-size:12px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-row.user .chat-bubble{background:var(--green);color:#f7fbef;border-bottom-right-radius:4px}
+.chat-row.assistant .chat-bubble{background:#fff;border:1px solid var(--line);color:#34453a;border-bottom-left-radius:4px}
+.chat-row.error .chat-bubble{background:#fdf0ef;border:1px solid #f2d4d1;color:#a63f36;border-bottom-left-radius:4px}
+.chat-bubble img{display:block;max-width:220px;max-height:160px;border-radius:8px;margin-top:8px;object-fit:contain;background:#111918}
+.chat-compose{display:flex;gap:9px;align-items:flex-end;padding:13px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-compose textarea{flex:1;min-height:44px;max-height:132px;resize:none;padding:11px 12px;border:1px solid #dce4d7;border-radius:10px;font:inherit;font-size:12px;line-height:1.6;color:var(--ink);background:#f8faf6}
+.chat-compose textarea:focus{outline:2px solid #b9d7a0;outline-offset:1px;border-color:#b9d7a0}
+.chat-compose .action-button{min-height:44px;white-space:nowrap}
+.chat-attachment{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);background:#f4f8ee;font-size:11px;color:#5c6f5c}
+.chat-attachment img{width:54px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #d4dfc6;background:#111918}
+.chat-attachment span{flex:1}
+.chat-attachment button{border:0;background:none;color:#8a5a2b;font-size:11px;cursor:pointer;padding:4px}
+.chat-note{margin:0;padding:9px 14px 12px;font-size:10px;color:#9aa399;border-top:1px solid var(--line)}
+.chat-status{font-size:11px;color:#8a5a2b;padding:8px 14px;background:#fdf7e9;border-top:1px solid #f0e3c6}
+@media(max-width:650px){.chat-log{max-height:320px;padding:13px}.chat-compose{flex-wrap:wrap}.chat-compose textarea{flex-basis:100%}.chat-compose .action-button{flex:1}.chat-bubble{max-width:88%}}
+</style>
+</head>
+<body><main>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><h1>视觉工作台</h1><p class="subtitle">可见光与热成像，一处查看。</p></div></div>
+  <span class="device-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5M18 9h5m-5 6h5"/></svg> ESP32-S3 CAM</span>
+</header>
+<section class="section-heading"><div><h2>实时预览</h2><p>选择摄像头，查看眼前的画面。</p></div><div class="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r=".8"/></svg><span id="signal">正在连接设备…</span></div></section>
+<div class="workspace">
+  <section class="preview-card" aria-label="摄像头画面">
+    <div class="preview-toolbar"><div class="feed-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg><span>实时画面</span><span class="source-badge" id="preview-label">RGB 视角</span></div><button id="fullscreen" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> 全屏</button></div>
+    <div class="viewer" id="viewer"><span class="placeholder" id="placeholder">正在连接摄像头…</span><img id="camera" alt="OV2640 摄像头实时画面"><canvas id="thermal" hidden aria-label="热成像温度画面"></canvas><canvas id="action-overlay" hidden aria-label="动作识别人框"></canvas></div>
+    <div class="status-strip"><span class="status-dot" aria-hidden="true"></span><span id="message" role="status" aria-live="polite">正在连接</span></div>
+  </section>
+  <aside class="sidebar" aria-label="预览控制">
+    <section class="panel">
+      <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> 预览设置</h3>
+      <label class="field source-field"><span class="field-label">摄像头 <small>CAMERA</small></span><select id="source" aria-label="摄像头"><option value="rgb">RGB · 可见光</option><option value="thermal">热成像 · 温度阵列</option><option value="actions">动作识别 · YOLO</option></select></label>
+      <label class="field" id="quality-control"><span class="field-label">画质 <small>QUALITY</small></span><select id="mode" aria-label="画质"><option value="fast">流畅 · 320 × 240</option><option value="clear">清晰 · 640 × 480</option></select></label>
+      <div class="thermal-scale" id="thermal-scale" hidden><p class="scale-title">温度色阶 <small>自动范围</small></p><div class="scale-bar"></div><div class="scale-values"><span id="minimum">—</span><span id="maximum">—</span></div></div>
+      <label class="field" id="action-service-field" hidden><span class="field-label">电脑识别服务</span><input id="action-service" type="url" value="http://127.0.0.1:8765" aria-label="电脑识别服务地址"></label>
+      <div class="action-panel" id="action-panel" hidden aria-live="polite"><span class="field-label">动作识别</span><strong id="action-name">等待识别</strong><p id="action-detail">全身入镜后，结果会自动更新。</p><p id="action-postures">姿态：等待识别</p></div>
+      <div class="actions"><div class="playback"><button id="start" class="action-button primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg> 开始预览</button><button id="stop" class="action-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg> 暂停</button></div><button id="save" class="action-button save-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 保存照片</button><p class="save-note">照片将保存到你的设备</p></div>
+    </section>
+    <section class="panel device-panel"><h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5M18 9h5m-5 6h5"/></svg> 当前设备</h3><div class="device-row"><span>设备地址</span><strong id="device-address">局域网设备</strong></div><div class="device-row"><span>可见光</span><strong>OV2640</strong></div><div class="device-row"><span>热成像</span><strong>MLX90642BCB</strong></div>
+    <p class="help-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><span>电脑与开发板需连接同一网络。热成像传感器未连接时，仍可使用 RGB 预览。</span></p></section>
+  </aside>
+</div>
+<section class="details" aria-label="画面与连接状态">
+  <div class="metric"><span class="metric-label">画面规格</span><span class="metric-value" id="resolution">正在读取…</span></div>
+  <div class="metric"><span class="metric-label">帧率</span><span class="metric-value" id="fps">等待画面…</span></div>
+  <div class="metric"><span class="metric-label" id="memory-label">图像缓冲</span><span class="metric-value" id="memory">正在读取…</span></div>
+  <div class="metric"><span class="metric-label" id="timing-label">传输状态</span><span class="metric-value" id="timing">等待视频数据…</span></div>
+</section>
+<section class="assistant" id="assistant" aria-label="现场助手">
+  <div class="section-heading"><div><h2>现场助手</h2><p>结合当前画面与识别状态对话，回复仅供参考。</p></div><button id="chat-clear" class="ghost" type="button">清空对话</button></div>
+  <div class="chat-card">
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <div class="chat-empty" id="chat-empty">可以问“现在现场是什么情况”，<br>也可以先添加当前画面再提问。</div>
+    </div>
+    <div class="chat-status" id="chat-status" hidden></div>
+    <div class="chat-attachment" id="chat-attachment" hidden>
+      <img id="chat-thumb" alt="待发送的现场截图">
+      <span>已添加当前现场截图</span>
+      <button id="chat-remove-image" type="button">移除</button>
+    </div>
+    <div class="chat-compose">
+      <textarea id="chat-input" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行" aria-label="输入消息"></textarea>
+      <button id="chat-image" class="action-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg> 添加现场截图</button>
+      <button id="chat-send" class="action-button primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-8-8-4z"/></svg> 发送</button>
+    </div>
+    <p class="chat-note">对话内容会发送到 DeepSeek 云端，请勿输入无关的敏感信息。AI 回复不能替代现场安全判断。</p>
+  </div>
+</section>
+<footer><span>建议同时打开一个预览窗口。热成像颜色随每帧温度范围自动变化。</span><span class="footer-mark">本地网络 · 实时视角</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const img=$('camera'),canvas=$('thermal'),message=$('message'),placeholder=$('placeholder');
+const startButton=$('start'),stopButton=$('stop'),modeSelect=$('mode'),sourceSelect=$('source'),saveButton=$('save');
+const workbench=window.WORKBENCH_CONFIG||null;
+$('device-address').textContent=new URL(workbench?workbench.board:location.href).hostname;
+const STALL_RECONNECT_MS=15000;
+const THERMAL_POLL_INTERVAL_MS=67,THERMAL_RETRY_INTERVAL_MS=500;
+let source='rgb',running=false,retryTimer=null,changingMode=false,lastFrames=null,lastProgress=0;
+let generation=0,thermalTimer=null,thermalRequest=null,thermalHasFrame=false;
+let actionTimer=null,actionRequest=null,actionLifecycle=Promise.resolve();
+const actionOverlay=$('action-overlay');
+const actionNames={standing:'站立',walking:'走路',running:'跑步',fall_event:'摔倒过程',prone:'趴下',squatting:'蹲下',curled_up:'蜷缩',sitting:'坐姿',lying:'躺卧',bending:'弯腰',stretching:'伸展',jumping:'跳跃',sitting_down:'坐下过程',standing_up:'起身过程',background:'背景',lying_other:'其他卧姿'};
+const actionName=value=>actionNames[value]||'暂不确定';
+function actionURL(path){return workbench?path:($('action-service').value||'http://127.0.0.1:8765').replace(/\/$/,'')+path;}
+function clearActions(){const c=actionOverlay.getContext('2d');c.clearRect(0,0,actionOverlay.width||1,actionOverlay.height||1);$('action-name').textContent='等待识别';$('action-detail').textContent='等待连续画面后更新结果。';$('action-postures').textContent='姿态：等待识别';}
+function cancelActions(){clearTimeout(actionTimer);actionTimer=null;if(actionRequest){actionRequest.abort();actionRequest=null;}}
+function actionCommand(command){const url=actionURL('/actions/'+command);actionLifecycle=actionLifecycle.catch(()=>{}).then(async()=>{const r=await fetch(url,{method:'POST',keepalive:command==='stop',signal:AbortSignal.timeout(10000)});const data=await r.json();if(!r.ok)throw Error(data.message||'识别服务连接失败');return data;});return actionLifecycle;}
+let thermalLastSequence=null,thermalDisplayFrames=0,thermalDisplayStart=0,thermalDisplayFps=0,thermalCaptureFps=0;
+function showThermalFPS(){
+  $('fps').textContent='采集 '+thermalCaptureFps.toFixed(1)+' / 显示 '+thermalDisplayFps.toFixed(1)+' FPS';
+}
+function countThermalDisplay(fresh){
+  if(fresh)thermalDisplayFrames++;
+  const elapsed=Date.now()-thermalDisplayStart;
+  if(elapsed>=2000){
+    thermalDisplayFps=thermalDisplayFrames*1000/elapsed;
+    thermalDisplayFrames=0;thermalDisplayStart=Date.now();showThermalFPS();
+  }
+}
+function buttons(){startButton.disabled=running||changingMode;stopButton.disabled=!running||changingMode;saveButton.disabled=source==='actions'||(source==='thermal'&&!thermalHasFrame);}
+function cancelRetry(){if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null;}}
+function cancelThermal(){clearTimeout(thermalTimer);thermalTimer=null;if(thermalRequest){thermalRequest.abort();thermalRequest=null;}}
+function connect(){
+  if(!running)return;
+  lastProgress=Date.now();lastFrames=null;
+  placeholder.hidden=false;placeholder.textContent=source==='rgb'?'正在连接摄像头…':'正在等待热成像数据…';
+  message.textContent='正在接收画面';
+  if(source==='thermal'){pollThermal(generation);return;}
+  if(source==='actions'){connectActions(generation);return;}
+  if(workbench){img.src='/camera/stream?t='+Date.now();buttons();return;}
+  const url=new URL(location.href);url.port='81';url.pathname='/stream';url.search='t='+Date.now();
+  img.src=url.href;buttons();
+}
+function start(){cancelRetry();cancelThermal();cancelActions();generation++;running=true;if(source==='thermal'){thermalLastSequence=null;thermalDisplayFrames=0;thermalDisplayStart=Date.now();thermalDisplayFps=0;showThermalFPS();}buttons();connect();}
+function stop(){cancelRetry();cancelThermal();cancelActions();if(source==='actions'){actionCommand('stop').catch(()=>{});clearActions();}generation++;running=false;if(source==='thermal'){thermalDisplayFps=0;showThermalFPS();}img.removeAttribute('src');placeholder.hidden=false;placeholder.textContent='预览已暂停';message.textContent='已暂停';buttons();}
+function reconnect(){
+  if(source!=='rgb'||!running||changingMode||retryTimer!==null)return;
+  message.textContent='画面中断，正在自动重连…';
+  retryTimer=setTimeout(()=>{retryTimer=null;if(running&&source==='rgb')connect();},700);
+}
+img.addEventListener('load',()=>{if(running&&source!=='thermal'){placeholder.hidden=true;if(source==='rgb')message.textContent='预览中';}});
+img.addEventListener('error',()=>{if(source==='actions'&&running){placeholder.hidden=false;placeholder.textContent='等待识别画面…';message.textContent='摄像头画面连接中，请确认原视频页已暂停';}else reconnect();});
+startButton.onclick=start;stopButton.onclick=stop;
+$('fullscreen').onclick=()=>{const v=$('viewer');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});};
+saveButton.onclick=()=>{
+  const a=document.createElement('a');
+  if(source==='thermal'){if(!thermalHasFrame)return;a.href=canvas.toDataURL('image/png');a.download='thermal-'+Date.now()+'.png';}
+  else{a.href='/capture';a.download='ov2640.jpg';}
+  a.click();
+};
+function showSignal(s){$('signal').textContent=s.rssi===-127?'Wi-Fi 未连接':'Wi-Fi 信号 '+s.rssi+' dBm';}
+function showRGBStatus(s){
+  $('resolution').textContent=s.width+' × '+s.height+' / JPEG';
+  $('fps').textContent='发送 '+s.fps.toFixed(1)+' FPS / 上限 '+s.max_fps;
+  $('memory').textContent=s.psram?'PSRAM 双缓冲':'内部 RAM 单缓冲';
+  $('timing').textContent=(s.frame_bytes/1024).toFixed(1)+' KB/帧 · 发送 '+s.send_ms+' ms';
+  showSignal(s);modeSelect.querySelector('[value="clear"]').disabled=!s.psram;
+  if(!changingMode)modeSelect.value=s.mode;
+  if(running&&!changingMode){
+    if(lastFrames===null||s.frames!==lastFrames){lastFrames=s.frames;lastProgress=Date.now();}
+    if(Date.now()-lastProgress>STALL_RECONNECT_MS)reconnect();
+  }
+}
+function showThermalStatus(s){
+  $('resolution').textContent=s.width&&s.height?s.width+' × '+s.height+' / '+s.sensor:'热成像未就绪';
+  thermalCaptureFps=Number(s.fps||0);showThermalFPS();
+  $('memory').textContent='采集错误 '+s.errors+' 次';showSignal(s);
+  if(running&&!s.ready){message.textContent=s.message||'热成像传感器未就绪';}
+}
+async function pollStatus(){
+  const currentSource=source,version=generation;
+  try{
+    const r=await fetch(currentSource==='thermal'?'/thermal/status':'/status',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+    if(!r.ok)throw Error('status');const s=await r.json();
+    if(currentSource!==source||version!==generation)return;
+    if(source==='rgb')showRGBStatus(s);else if(source==='thermal')showThermalStatus(s);else{showSignal(s);if(!changingMode)modeSelect.value=s.mode;modeSelect.querySelector('[value="clear"]').disabled=!s.psram;}
+  }catch(e){
+    if(currentSource!==source||version!==generation)return;
+    $('signal').textContent='正在等待设备连接…';
+    if(running&&!changingMode&&Date.now()-lastProgress>STALL_RECONNECT_MS)reconnect();
+  }finally{setTimeout(pollStatus,1000);}
+}
+// Temperatures arrive in degrees Celsius, in row-major sensor order.
+function drawThermal(f){
+  if(!Number.isInteger(f.width)||!Number.isInteger(f.height)||f.width<1||f.height<1||f.width>160||f.height>120||
+     !Array.isArray(f.temperatures)||f.temperatures.length!==f.width*f.height||
+     !f.temperatures.every(Number.isFinite)||!Number.isInteger(f.sequence)||f.sequence<0||f.sequence>0xffffffff||
+     !Number.isFinite(f.age_ms)||f.age_ms<0||f.age_ms>3000)throw Error('热成像数据尚未更新');
+  if(f.sequence===thermalLastSequence){
+    countThermalDisplay(false);placeholder.hidden=true;message.textContent='热成像预览中';return;
+  }
+  const low=Math.min(...f.temperatures),high=Math.max(...f.temperatures),range=high>low?high-low:1;
+  const pixels=document.createElement('canvas');pixels.width=f.width;pixels.height=f.height;
+  const ctx=pixels.getContext('2d'),data=ctx.createImageData(f.width,f.height);
+  const stops=[[0,0,64],[0,96,255],[0,255,255],[255,255,0],[255,0,0]];
+  f.temperatures.forEach((t,i)=>{
+    const v=Math.min(4,Math.max(0,(t-low)/range*4)),k=Math.min(3,Math.floor(v)),u=v-k;
+    for(let c=0;c<3;c++)data.data[i*4+c]=Math.round(stops[k][c]*(1-u)+stops[k+1][c]*u);
+    data.data[i*4+3]=255;
+  });
+  ctx.putImageData(data,0,0);canvas.width=f.width*16;canvas.height=f.height*16;
+  const out=canvas.getContext('2d');out.imageSmoothingEnabled=false;out.drawImage(pixels,0,0,canvas.width,canvas.height);
+  const x=(Math.floor(f.width/2)+0.5)*16,y=(Math.floor(f.height/2)+0.5)*16;
+  out.strokeStyle='black';out.lineWidth=4;out.beginPath();out.moveTo(x-9,y);out.lineTo(x+9,y);out.moveTo(x,y-9);out.lineTo(x,y+9);out.stroke();
+  out.strokeStyle='white';out.lineWidth=2;out.stroke();
+  $('minimum').textContent=low.toFixed(1)+' °C';$('maximum').textContent=high.toFixed(1)+' °C';
+  const center=f.temperatures[Math.floor(f.height/2)*f.width+Math.floor(f.width/2)];
+  $('timing').textContent='中心 '+center.toFixed(1)+' °C'+(Number.isFinite(f.sensor_temperature)?' · 芯片温度 '+f.sensor_temperature.toFixed(1)+' °C':'')+' · 帧龄 '+f.age_ms+' ms';
+  thermalLastSequence=f.sequence;countThermalDisplay(true);
+  thermalHasFrame=true;placeholder.hidden=true;message.textContent='热成像预览中';buttons();
+}
+async function pollThermal(version){
+  if(!running||source!=='thermal'||version!==generation)return;
+  const started=Date.now();let received=false;
+  const controller=new AbortController();thermalRequest=controller;
+  const timeout=setTimeout(()=>controller.abort(),2500);
+  try{
+    const r=await fetch('/thermal/frame',{cache:'no-store',signal:controller.signal});
+    const f=await r.json();if(!r.ok)throw Error(f.message||'热成像未就绪');
+    if(running&&source==='thermal'&&version===generation){drawThermal(f);received=true;}
+  }catch(e){
+    if(running&&source==='thermal'&&version===generation){
+      countThermalDisplay(false);
+      message.textContent=e.name==='AbortError'?'热成像请求超时，正在重试…':e.message;
+      placeholder.hidden=false;placeholder.textContent='等待热成像数据…';
+    }
+  }finally{
+    clearTimeout(timeout);if(thermalRequest===controller)thermalRequest=null;
+    if(running&&source==='thermal'&&version===generation){
+      const delay=received?Math.max(0,THERMAL_POLL_INTERVAL_MS-(Date.now()-started)):THERMAL_RETRY_INTERVAL_MS;
+      thermalTimer=setTimeout(()=>pollThermal(version),delay);
+    }
+  }
+}
+async function connectActions(version){
+  placeholder.textContent='正在启动动作识别…';$('action-detail').textContent='模型加载后自动显示结果。';
+  try{
+    await actionCommand('start');
+    if(!running||source!=='actions'||version!==generation)return;
+    img.src=actionURL('/camera/stream?t='+Date.now());pollActions(version);
+  }catch(e){if(running&&source==='actions'&&version===generation){message.textContent=e.message;placeholder.textContent='电脑识别服务尚未连接';$('action-name').textContent='未连接';$('action-detail').textContent='请确认电脑识别服务正在运行。';}}
+}
+function drawActions(data){
+  $('resolution').textContent=data.width&&data.height?data.width+' × '+data.height+' / RGB':'等待画面…';
+  $('fps').textContent='接收 '+Number(data.receive_fps||0).toFixed(1)+' FPS';
+  $('memory').textContent=data.state==='loading'?'模型加载中':data.state==='running'?'电脑识别中':'识别已暂停';
+  $('timing').textContent=Number.isFinite(data.frame_age_ms)?'帧龄 '+Math.round(data.frame_age_ms)+' ms':'等待视频数据…';
+  const prediction=data.prediction,fresh=prediction&&data.frame_age_ms!==null&&data.frame_age_ms<1500&&!data.stale;
+  clearActions();
+  if(data.state==='error'){message.textContent=data.message;$('action-name').textContent='识别已停止';return;}
+  if(!fresh){$('action-name').textContent=data.state==='loading'?'正在加载…':'等待有效画面';$('action-detail').textContent='结果不足时保持等待，不沿用上一次动作。';message.textContent=data.message;return;}
+  placeholder.hidden=true;message.textContent='动作识别中';
+  const scene=prediction.scene_action||{},unknown=!scene.label||scene.label.startsWith('unknown');
+  $('action-name').textContent=unknown?'暂不确定':actionName(scene.label);
+  $('action-detail').textContent=unknown&&scene.raw_label?'候选：'+actionName(scene.raw_label)+'，等待确认':unknown?'请保持全身入镜，等待连续画面。':'动作结果持续更新';
+  const detections=prediction.static_detections||[];
+  $('action-postures').textContent='姿态：'+(detections.length?detections.map(d=>actionName(d.label)).join('、'):'未检测到有效人物');
+  actionOverlay.width=data.width;actionOverlay.height=data.height;
+  const c=actionOverlay.getContext('2d');c.strokeStyle='#d1f184';c.lineWidth=Math.max(2,data.width/320);
+  for(const item of detections){const b=item.box;if(!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite))continue;c.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);}
+}
+async function pollActions(version){
+  if(!running||source!=='actions'||version!==generation)return;
+  const controller=new AbortController();actionRequest=controller;
+  const timeout=setTimeout(()=>controller.abort(),2500);
+  try{
+    const r=await fetch(actionURL('/actions/status'),{cache:'no-store',signal:controller.signal});const data=await r.json();
+    if(!r.ok)throw Error(data.message||'识别服务暂不可用');
+    if(running&&source==='actions'&&version===generation)drawActions(data);
+  }catch(e){if(running&&source==='actions'&&version===generation){clearActions();$('action-name').textContent='连接中断';message.textContent='识别服务连接中，正在重试…';}}
+  finally{clearTimeout(timeout);if(actionRequest===controller)actionRequest=null;if(running&&source==='actions'&&version===generation)actionTimer=setTimeout(()=>pollActions(version),300);}
+}
+sourceSelect.onchange=()=>{
+  const wasRunning=running;stop();source=sourceSelect.value;
+  img.hidden=source==='thermal';canvas.hidden=source!=='thermal';actionOverlay.hidden=source!=='actions';
+  $('action-panel').hidden=source!=='actions';$('action-service-field').hidden=source!=='actions'||!!workbench;
+  $('preview-label').textContent=source==='actions'?'动作识别 · YOLO':source==='rgb'?'RGB 视角':'热成像';
+  $('memory-label').textContent=source==='actions'?'识别状态':source==='rgb'?'图像缓冲':'采集状态';
+  $('timing-label').textContent=source==='actions'?'画面状态':source==='rgb'?'传输状态':'温度读数';
+  $('quality-control').hidden=source==='thermal';$('thermal-scale').hidden=source!=='thermal';
+  for(const id of ['resolution','fps','memory','timing'])$(id).textContent='等待读取…';
+  buttons();if(wasRunning)start();
+};
+modeSelect.onchange=async()=>{
+  const mode=modeSelect.value,wasRunning=running;
+  changingMode=true;modeSelect.disabled=true;sourceSelect.disabled=true;stop();
+  message.textContent='正在切换画质…';let error='';
+  try{
+    await actionLifecycle.catch(()=>{});
+    const r=await fetch('/mode?mode='+encodeURIComponent(mode),{method:'POST',signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw Error('mode');showRGBStatus(await r.json());
+  }catch(e){error='画质切换失败，请检查设备连接';}
+  finally{changingMode=false;modeSelect.disabled=false;sourceSelect.disabled=false;buttons();if(wasRunning)start();if(error)message.textContent=error;}
+};
+// ===== 现场助手 =====
+const chatLog=$('chat-log'),chatInput=$('chat-input'),chatSend=$('chat-send'),chatImageButton=$('chat-image');
+const chatAttachment=$('chat-attachment'),chatThumb=$('chat-thumb'),chatStatus=$('chat-status');
+let chatHistory=[],chatImage=null,chatBusy=false;
+function chatURL(path){
+  if(workbench)return path;
+  return ($('action-service').value||'http://127.0.0.1:8765').replace(/\/$/,'')+path;
+}
+function chatScroll(){chatLog.scrollTop=chatLog.scrollHeight;}
+function chatEmpty(show){const empty=$('chat-empty');if(empty)empty.hidden=!show;}
+function appendChat(role,text,image){
+  chatEmpty(false);
+  const row=document.createElement('div');row.className='chat-row '+role;
+  const bubble=document.createElement('div');bubble.className='chat-bubble';
+  bubble.textContent=text;
+  if(image){const pic=document.createElement('img');pic.src=image;pic.alt='现场截图';bubble.appendChild(pic);}
+  row.appendChild(bubble);chatLog.appendChild(row);chatScroll();return row;
+}
+function setChatBusy(busy){chatBusy=busy;chatSend.disabled=busy;chatImageButton.disabled=busy;chatSend.setAttribute('aria-busy',busy?'true':'false');}
+function chatContext(){
+  const lines=['画面来源：'+($('preview-label').textContent||'未知'),'连接：'+($('signal').textContent||'未知')];
+  if($('resolution').textContent)lines.push('画面规格：'+$('resolution').textContent);
+  if($('fps').textContent)lines.push('帧率：'+$('fps').textContent);
+  if(source==='actions')lines.push('动作识别：'+$('action-name').textContent+'；'+$('action-postures').textContent);
+  if(source==='thermal'&&$('minimum').textContent!=='—')lines.push('热成像：'+$('minimum').textContent+' 至 '+$('maximum').textContent);
+  return lines.join('\n');
+}
+async function captureChatFrame(){
+  try{
+    if(source==='thermal')return thermalHasFrame?canvas.toDataURL('image/png'):null;
+    if(!img.complete||!img.naturalWidth||!img.naturalHeight)return null;
+    const max=1024,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const shot=document.createElement('canvas');
+    shot.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    shot.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    shot.getContext('2d').drawImage(img,0,0,shot.width,shot.height);
+    return shot.toDataURL('image/jpeg',.82);
+  }catch(e){return null;}
+}
+chatImageButton.onclick=async()=>{
+  const data=await captureChatFrame();
+  if(!data){chatStatus.hidden=false;chatStatus.textContent='当前没有可用的现场画面，请先开始预览。';return;}
+  chatImage=data;chatThumb.src=data;chatAttachment.hidden=false;chatStatus.hidden=true;
+};
+$('chat-remove-image').onclick=()=>{chatImage=null;chatThumb.removeAttribute('src');chatAttachment.hidden=true;};
+async function sendChat(){
+  if(chatBusy)return;
+  const text=chatInput.value.trim();
+  if(!text&&!chatImage)return;
+  const message=text||'请描述这张现场截图，并指出值得注意的情况。';
+  const image=chatImage;
+  chatInput.value='';chatInput.style.height='auto';
+  chatImage=null;chatThumb.removeAttribute('src');chatAttachment.hidden=true;chatStatus.hidden=true;
+  appendChat('user',message,image);
+  chatHistory.push({role:'user',content:message});
+  if(chatHistory.length>24)chatHistory=chatHistory.slice(-24);
+  setChatBusy(true);
+  const thinking=appendChat('assistant','正在思考…');
+  try{
+    const r=await fetch(chatURL('/ai/chat'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:chatHistory,context:chatContext(),image})});
+    let data={};try{data=await r.json();}catch(e){}
+    if(!r.ok)throw Error(data.message||('AI 服务 HTTP '+r.status));
+    const reply=(data.reply||'').trim()||'（模型没有返回内容）';
+    chatHistory.push({role:'assistant',content:reply});
+    if(chatHistory.length>24)chatHistory=chatHistory.slice(-24);
+    thinking.querySelector('.chat-bubble').textContent=reply;
+    chatScroll();
+  }catch(e){
+    thinking.className='chat-row error';
+    thinking.querySelector('.chat-bubble').textContent='发送失败：'+e.message;
+    chatScroll();
+  }finally{setChatBusy(false);chatInput.focus();}
+}
+chatSend.onclick=sendChat;
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendChat();}});
+chatInput.addEventListener('input',()=>{chatInput.style.height='auto';chatInput.style.height=Math.min(132,chatInput.scrollHeight)+'px';});
+$('chat-clear').onclick=()=>{
+  chatHistory=[];chatImage=null;chatThumb.removeAttribute('src');chatAttachment.hidden=true;chatStatus.hidden=true;
+  chatLog.querySelectorAll('.chat-row').forEach(n=>n.remove());chatEmpty(true);
+};
+if(workbench){
+  fetch('/ai/status',{cache:'no-store'}).then(r=>r.json()).then(s=>{
+    if(!s.configured){chatStatus.hidden=false;chatStatus.textContent='AI 服务尚未配置 DeepSeek API Key，请在电脑端 action_web_server.py 顶部填写。';}
+  }).catch(()=>{});
+}else{
+  $('assistant').hidden=true;
+}
+window.addEventListener('pagehide',stop);
+pollStatus();start();
+</script></body></html>

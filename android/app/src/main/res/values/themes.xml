@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Yunbo" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#202D32</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#202D32</item>
+        <item name="colorSecondaryContainer">#E9EDEF</item>
+        <item name="colorOnSecondaryContainer">#202D32</item>
+        <item name="colorSurfaceVariant">#E9EDEF</item>
+        <item name="colorOnSurfaceVariant">#5C6B71</item>
+        <item name="colorOutline">#7A8A90</item>
+        <item name="colorError">#B5363B</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#202D32</item>
+        <item name="android:colorAccent">#202D32</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#EFF2F3</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

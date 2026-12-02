@@ -1,0 +1,2 @@
+# Two camera HTTP servers and the radar TCP bridge run concurrently.
+CONFIG_LWIP_MAX_SOCKETS=16

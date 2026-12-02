@@ -1,0 +1,14 @@
+{
+  "test": "pretrained pose CUDA smoke test on blank synthetic image, not training or accuracy evaluation",
+  "torch": "2.13.0+cu130",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "model": "yolo26n-pose.pt",
+  "input_shape": [
+    480,
+    640,
+    3
+  ],
+  "returned_results": 1,
+  "detected_boxes": 0
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-16",
+  "description": "Read-only baseline from running board BEFORE the FPS firmware changes; not an after-change result.",
+  "sensor_firmware": "1.20.0",
+  "reported_capture_fps": 4.3,
+  "errors": 0,
+  "sample_seconds": 3.06,
+  "frame_requests": 30,
+  "unique_sequences": 14,
+  "mean_request_ms": 100.4,
+  "last_json_bytes": 4704,
+  "method": "Sequential HTTP /thermal/frame requests; count distinct sequence values and read /thermal/status. Existing browser may also be active."
+}

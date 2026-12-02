@@ -1,0 +1,40 @@
+# ---------- ESP-IDF ----------
+build/
+sdkconfig.old
+*.swp
+*.swo
+
+# ---------- Python / host_action ----------
+__pycache__/
+*.py[cod]
+.venv*/
+host_action/data/
+host_action/weights/
+host_action/.deps/
+host_action/.cache/
+host_action/third_party/
+host_action/tmp/
+host_action/output/
+
+# ---------- Android ----------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/.impeccable/
+android/验证报告/
+android/.claude/
+*.iml
+captures/
+
+# ---------- 本机工具与历史产物 ----------
+artifacts/
+.workbuddy/
+.claude/
+.DS_Store
+
+# 本地密钥（不入库）
+host_action/.deepseek_key
+.env
+.env.local

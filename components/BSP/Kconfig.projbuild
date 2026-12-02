@@ -1,0 +1,30 @@
+menu "Radar bring-up"
+
+config RADAR_UART_DIAGNOSTICS
+    bool "Enable RX-only radar diagnostics on GPIO21 (verify header and firmware first)"
+    default n
+    help
+        UART2 receives IWR1843 SDK 3.x OOB data at 921600 8N1 on GPIO21.
+        TX is not routed or used. Logs counters once per second on the existing
+        console. Modified radar firmware mirrors UARTB TX to H14/J5.13 via
+        populated R31 on IWR1843BOOST Rev C variant 002. Original J5.9/R26
+        is DNP. Verify GPIO21 header and common ground before wiring.
+        Leave disabled for the initial radar-to-PC USB validation.
+
+config RADAR_TCP_BRIDGE
+    bool "Forward validated radar packets to one PC over TCP (enable after UART acceptance)"
+    depends on RADAR_UART_DIAGNOSTICS
+    default n
+    help
+        Raw SDK 3.x packets, no CLI/control access. Uses a bounded PSRAM
+        queue; drops whole frames if the client cannot keep up. Disconnects
+        stalled clients to prevent incomplete packets contaminating a stream.
+        Keep disabled until GPIO21 reception has passed the UART checks.
+
+config RADAR_TCP_PORT
+    int "Radar TCP port"
+    depends on RADAR_TCP_BRIDGE
+    range 1024 65535
+    default 3333
+
+endmenu

@@ -1,0 +1,1 @@
+{"sensor":"MLX90642BCB","width":32,"height":24,"ready":true,"frames":5866,"errors":0,"fps":6.0,"last_frame_age_ms":67,"refresh_hz":16,"wait_ms":126,"read_ms":35,"cycle_ms":162,"mlx_error":0,"i2c_error":0,"firmware":"1.20.0","rssi":-29,"message":"热成像已就绪"}
