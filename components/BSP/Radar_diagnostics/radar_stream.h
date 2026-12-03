@@ -8,9 +8,9 @@
 typedef void (*radar_packet_callback_t)(const uint8_t *packet, size_t size, void *context);
 
 typedef struct {
-    uint64_t bytes_received, frames, invalid_packets, discarded_bytes;
+    uint64_t bytes_received, frames, invalid_packets;
     uint64_t frame_gaps, duplicate_frames, backward_frames;
-    uint64_t point_frames, points, range_frames, truncated_packets;
+    uint64_t points, range_frames, truncated_packets;
     uint64_t last_range_bins;
 } radar_stream_stats_t;
 

@@ -51,7 +51,6 @@ void radar_stream_discard_partial(radar_stream_t *s)
 {
     if (s->used) {
         ++s->stats.truncated_packets;
-        s->stats.discarded_bytes += s->used;
         s->used = 0;
     }
 }
@@ -69,7 +68,6 @@ static void drain(radar_stream_t *s)
         size_t start = pos;
         while (s->used - start >= sizeof(magic) &&
                memcmp(s->buffer + start, magic, sizeof(magic))) ++start;
-        s->stats.discarded_bytes += start - pos;
         pos = start;
         if (s->used - pos < 40) break;
         const uint8_t *p = s->buffer + pos;
@@ -79,7 +77,6 @@ static void drain(radar_stream_t *s)
         if (size < 40 || size > RADAR_PACKET_CAPACITY ||
             (platform & 0xffff) != 0x1843 || count > 32 || subframe > 3) {
             ++s->stats.invalid_packets;
-            ++s->stats.discarded_bytes;
             ++pos;
             continue;
         }
@@ -87,7 +84,6 @@ static void drain(radar_stream_t *s)
         uint32_t points, bins;
         if (!validate_tlvs(p, size, objects, count, &points, &bins)) {
             ++s->stats.invalid_packets;
-            ++s->stats.discarded_bytes;
             ++pos;
             continue;
         }
@@ -101,7 +97,6 @@ static void drain(radar_stream_t *s)
         s->seen_subframes |= 1U << subframe;
         ++s->stats.frames;
         s->stats.points += points;
-        s->stats.point_frames += points > 0;
         s->stats.range_frames += bins > 0;
         if (bins) s->stats.last_range_bins = bins;
         if (s->on_packet) s->on_packet(p, size, s->packet_context);

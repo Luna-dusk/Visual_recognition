@@ -1,30 +1,25 @@
 /**
  * @file wifi_provision.c  SoftAP + Captive Portal 网页配网
  *
- * 流程：wifi 任务调用 wifi_provision_run()（阻塞）进入配网：
- *   1. 切 APSTA，开热点 "AI巡检-XXXXXX"（MAC 后 3 字节，开放无密码）；
+ * 流程：wifi 任务在 NVS 无凭证时调用 wifi_provision_run()（阻塞）进入配网：
+ *   1. 切 APSTA，开热点 "ESP配网服务"（开放无密码）；
  *   2. 启动 UDP:53 DNS 劫持（所有域名都解析到设备）+ httpd 配网页；
  *   3. 手机连热点后 captive portal 自动弹页（404 统一 302 回首页）；
  *   4. /save 把凭证写入 NVS 并触发 STA 试连，/status 供页面轮询结果；
  *   5. GOT_IP 钩子触发后延时 3s 关门户/热点，LED 转常亮。
- *
- * 已知限制：
- *   - 重配网成功后 ESP-NOW 不会自动恢复（其任务 30s 超时自删，重启恢复）；
- *   - 服务器地址/密钥仍为编译期宏（AI_CHAT/my_client.h），不在本模块范围。
  */
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/semphr.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
-#include "esp_event.h"
 #include "esp_netif.h"
 #include "esp_http_server.h"
-#include "esp_mac.h"
 #include "nvs.h"
 #include "lwip/sockets.h"
 #include "esp_log.h"
@@ -56,7 +51,6 @@ typedef enum {
 
 static volatile prov_state_t s_state = PROV_WAIT;
 static volatile bool s_portal_active = false;
-static volatile bool s_prov_requested = false;
 
 static httpd_handle_t s_httpd = NULL;
 static SemaphoreHandle_t s_done_sem = NULL;
@@ -101,35 +95,6 @@ esp_err_t wifi_prov_write(const char *ssid, const char *pass)
     }
     nvs_close(h);
     return err;
-}
-
-bool wifi_prov_has_credentials(void)
-{
-    char ssid[WIFI_PROV_SSID_MAX + 1];
-    char pass[WIFI_PROV_PASS_MAX + 1];
-    return wifi_prov_read(ssid, sizeof(ssid), pass, sizeof(pass)) == ESP_OK;
-}
-
-/* ============================ 配网请求（跨任务） ============================ */
-
-bool wifi_provision_requested(void)
-{
-    return s_prov_requested;
-}
-
-bool wifi_provision_take_request(void)
-{
-    if (s_prov_requested) {
-        s_prov_requested = false;
-        return true;
-    }
-    return false;
-}
-
-void wifi_provision_request(void)
-{
-    ESP_LOGI(TAG, "provisioning requested (BOOT long press)");
-    s_prov_requested = true;
 }
 
 /* ============================ portal 内部实现 ============================ */
@@ -549,7 +514,6 @@ esp_err_t wifi_provision_run(void)
         ESP_ERROR_CHECK(esp_timer_create(&args, &s_close_timer));
     }
 
-    s_prov_requested = false;   /* 门户开着时新来的请求无意义，入口处清掉 */
     s_state = PROV_WAIT;
     s_portal_active = true;
 

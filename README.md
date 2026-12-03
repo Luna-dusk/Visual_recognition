@@ -76,7 +76,7 @@ flowchart LR
 
 - 摄像头网页预览、MJPEG 推流、单张 JPEG 下载、流畅/清晰模式切换。
 - 32×24 热成像网页预览、自动色阶、最低/最高/中心温度、PNG 下载。
-- SoftAP + Captive Portal 网页配网，Wi-Fi 凭据保存到 NVS；长按 BOOT 可重新进入配网。
+- SoftAP + Captive Portal 网页配网，Wi-Fi 凭据保存到 NVS。
 - IWR1843 雷达 UART 诊断与 TCP 桥接（默认端口 3333）。
 - 双 HTTP 服务 + 雷达 TCP 并发，`CONFIG_LWIP_MAX_SOCKETS=16`。
 
@@ -159,7 +159,7 @@ idf.py -p /dev/ttyACM0 flash monitor
 
 1. 手机连接开发板热点 `AI巡检-XXXXXX`（开放网络）。
 2. 等待配网页面自动弹出，选择 **2.4 GHz** Wi-Fi 并输入密码。
-3. 保存后开发板重启并连接路由器；也可长按 BOOT 重新进入配网。
+3. 保存后开发板重启并连接路由器。当前固件没有运行时重新配网入口，更换 Wi-Fi 需清除 NVS 后重启。
 
 ### 2. 启动电脑端工作台
 

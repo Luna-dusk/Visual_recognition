@@ -15,13 +15,9 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(esp_create_wifi_task());
     ESP_LOGI(TAG, "Waiting for Wi-Fi to obtain an IP address...");
-    EventBits_t bits = xEventGroupWaitBits(wifi_get_event_group(),
-                                         WIFI_CONNECTED_BIT | WIFI_FAIL_BIT,
-                                         pdFALSE, pdFALSE, portMAX_DELAY);
-    if (!(bits & WIFI_CONNECTED_BIT)) {
-        ESP_LOGE(TAG, "Wi-Fi connection failed; check the 2.4 GHz hotspot and restart");
-        return;
-    }
+    /* The Wi-Fi task retries forever; this only waits for the first IP. */
+    xEventGroupWaitBits(wifi_get_event_group(), WIFI_CONNECTED_BIT,
+                        pdFALSE, pdFALSE, portMAX_DELAY);
 
     esp_err_t bridge_err = radar_tcp_bridge_start();
     if (bridge_err != ESP_OK) ESP_LOGW(TAG, "Radar TCP unavailable: %s", esp_err_to_name(bridge_err));

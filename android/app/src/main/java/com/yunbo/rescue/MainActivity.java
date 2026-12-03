@@ -3,9 +3,7 @@ package com.yunbo.rescue;
 import android.app.Activity;
 import android.content.*;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.animation.ValueAnimator;
@@ -749,7 +747,6 @@ public final class MainActivity extends AppCompatActivity {
         }
         gap(alertBox,4);
     }
-    private boolean isNight(){return (getResources().getConfiguration().uiMode&48)==32;}
     private void saveAndConnect(){
         String ws=wsInput.getText().toString().trim(),color=rgbInput.getText().toString().trim(),heat=thermalInput.getText().toString().trim(),yolo=yoloInput.getText().toString().trim(),ai=aiInput.getText().toString().trim();
         boolean wsValid=validateField(wsInput,true),rgbValid=validateField(rgbInput,false),heatValid=validateField(thermalInput,false),yoloValid=validateYolo(),aiValid=validateAi();

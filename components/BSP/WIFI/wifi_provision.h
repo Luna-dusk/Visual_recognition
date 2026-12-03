@@ -1,7 +1,6 @@
 #ifndef __WIFI_PROVISION_H
 #define __WIFI_PROVISION_H
 
-#include <stdbool.h>
 #include <stddef.h>
 #include "esp_err.h"
 
@@ -20,29 +19,6 @@ esp_err_t wifi_prov_read(char *ssid, size_t ssid_len, char *pass, size_t pass_le
  * @param  pass 开放网络传空串即可
  */
 esp_err_t wifi_prov_write(const char *ssid, const char *pass);
-
-/**
- * @brief  是否已有可用凭证（快速探测，不搬运数据）
- */
-bool wifi_prov_has_credentials(void);
-
-/**
- * @brief  是否有未处理的配网请求（只查看，不消费）
- * @note   wifi 任务等待循环里轮询用
- */
-bool wifi_provision_requested(void);
-
-/**
- * @brief  取走并清除配网请求（读取即消费）
- * @return true=本次取到了请求
- */
-bool wifi_provision_take_request(void);
-
-/**
- * @brief  请求进入配网模式（长按 BOOT 触发，非阻塞只置请求位）
- * @note   实际切 AP/起门户统一由 wifi 任务执行，避免多任务改 WiFi 状态
- */
-void wifi_provision_request(void);
 
 /**
  * @brief  运行配网门户（阻塞）：APSTA + SoftAP + DNS 劫持 + 配网页

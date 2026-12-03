@@ -11,8 +11,6 @@
 #include "esp_err.h"
 
 #define WIFI_CONNECTED_BIT BIT(0) //WiFi 连接成功标志位
-#define WIFI_FAIL_BIT      BIT(1) //兼容保留：重试已改为无限指数退避，不再置位
-#define CONFIG_ESPNOW_CHANNEL 0
 /**
  * @brief  创建 WiFi 事件组并启动 STA 连接任务
  * @return ESP_OK / ESP_ERR_INVALID_STATE(重复调用) / ESP_ERR_NO_MEM
@@ -22,7 +20,7 @@ esp_err_t esp_create_wifi_task(void);
  * @brief  WiFi 主状态循环（由 esp_create_wifi_task 内部创建）
  * @param  pvParameters 未使用
  *
- * 无凭证自动进配网、有凭证连接、连接后轮询配网请求，详见 wifi.c。
+ * 无凭证自动进配网、有凭证连接，详见 wifi.c。
  */
 void wifi_init_sta(void *pvParameters);
 /**

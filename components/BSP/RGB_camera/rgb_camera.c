@@ -258,7 +258,7 @@ static esp_err_t copy_frame(uint8_t *dst, size_t capacity, size_t *len, unsigned
         if (fb->format == PIXFORMAT_JPEG && fb->len > 0 && fb->len <= capacity) {
             int64_t stamp = (int64_t)fb->timestamp.tv_sec * 1000000 + fb->timestamp.tv_usec;
             int64_t age = esp_timer_get_time() - stamp;
-            *age_ms = age > 0 ? (unsigned int)(age / 1000) : 0;
+            if (age_ms) *age_ms = age > 0 ? (unsigned int)(age / 1000) : 0;
             *len = fb->len;
             memcpy(dst, fb->buf, fb->len);
             err = ESP_OK;
@@ -278,8 +278,7 @@ static esp_err_t capture_handler(httpd_req_t *req)
                                         (s_psram ? MALLOC_CAP_SPIRAM : MALLOC_CAP_INTERNAL));
     if (!snapshot) return httpd_resp_send_500(req);
     size_t len = 0;
-    unsigned int age_ms = 0;
-    esp_err_t err = copy_frame(snapshot, s_tx_capacity, &len, &age_ms);
+    esp_err_t err = copy_frame(snapshot, s_tx_capacity, &len, NULL);
     if (err == ESP_OK) {
         httpd_resp_set_type(req, "image/jpeg");
         httpd_resp_set_hdr(req, "Cache-Control", "no-store");

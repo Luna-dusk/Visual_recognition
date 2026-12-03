@@ -144,18 +144,17 @@ esp_err_t esp_create_wifi_task(void)
  * 流程：NVS 初始化（必要时擦除重建）-> esp_netif（STA + AP）->
  *       esp_wifi_init -> RAM 存储（凭证由 wifi_prov 的 NVS 键管理）->
  *       注册事件回调 -> esp_wifi_start。之后循环按序处理：
- *         ① 无凭证或长按 BOOT 请求配网 -> 运行 SoftAP 网页门户（阻塞至联网）；
+ *         ① 无凭证 -> 运行 SoftAP 网页门户（阻塞至联网）；
  *         ② 有凭证且未连接 -> 从 NVS 读凭证发起连接
  *            （失败由事件回调指数退避重试，1s→30s 无限重试）；
- *         ③ 已连接 -> 1s 保活轮询，配网请求随时可打断回到 ①。
+ *         ③ 已连接 -> 连接任务结束，断线重连由事件回调负责。
  *
  * 两个关键顺序：
  *   - 事件回调必须在 esp_wifi_start() 之前注册，否则会漏掉 STA_START 事件；
  *   - esp_create_wifi_task 先建事件组再建本任务，等待方不会错过 CONNECTED 位。
  *
  * @note 凭证持久化在 wifi_provision 的 NVS 命名空间，驱动侧
- *       WIFI_STORAGE_RAM 不再隐式落盘；连接成功后任务不退出，
- *       保活轮询支撑运行中长按重配网。
+ *       WIFI_STORAGE_RAM 不再隐式落盘；连接成功后任务退出。
  */
 void wifi_init_sta(void *pvParameters)
 {
@@ -206,16 +205,14 @@ void wifi_init_sta(void *pvParameters)
     char ssid[WIFI_PROV_SSID_MAX + 1] = {0};
     char pass[WIFI_PROV_PASS_MAX + 1] = {0};
 
-    while (1)
+    for (;;)
     {
         esp_err_t creds = wifi_prov_read(ssid, sizeof(ssid), pass, sizeof(pass));
 
-        /* ① 无凭证 / 长按 BOOT 请求配网：跑门户直到联网成功才返回 */
-        if (wifi_provision_take_request() || creds != ESP_OK)
+        /* ① 无凭证：跑门户直到联网成功才返回 */
+        if (creds != ESP_OK)
         {
-            if (creds != ESP_OK) {
-                ESP_LOGI(TAG, "no credentials in NVS, entering provisioning mode");
-            }
+            ESP_LOGI(TAG, "no credentials in NVS, entering provisioning mode");
             wifi_provision_run();
             continue;
         }
@@ -227,22 +224,15 @@ void wifi_init_sta(void *pvParameters)
             wifi_sta_apply_credentials(ssid, pass);
         }
 
-        /* ③ 等待联网 / 配网请求（1s 轮询；退避重试由事件回调驱动） */
-        while (!(xEventGroupGetBits(wifi_event_group) & WIFI_CONNECTED_BIT) &&
-               !wifi_provision_requested())
+        /* ③ 等待联网（1s 轮询；退避重试由事件回调驱动） */
+        while (!(xEventGroupGetBits(wifi_event_group) & WIFI_CONNECTED_BIT))
         {
             vTaskDelay(1000 / portTICK_PERIOD_MS);
-        }
-        if (wifi_provision_requested()) {
-            continue;
         }
 
-        /* ④ 已连接：保活轮询，长按 BOOT 随时打断进入配网 */
+        /* ④ 已连接：连接任务结束，后续断线重连由事件回调负责 */
         ESP_LOGI(TAG, "Connected to AP: %s", ssid);
-        while (!wifi_provision_requested())
-        {
-            vTaskDelay(1000 / portTICK_PERIOD_MS);
-        }
+        vTaskDelete(NULL);
     }
 }
 

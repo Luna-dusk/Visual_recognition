@@ -26,8 +26,7 @@ set(requires
                 lwip
                 esp_psram
                 esp_timer
-                esp32-camera
-                log)
+                esp32-camera)
 
 # 配网页 portal.html 内嵌进固件（wifi_provision.c 引用 _binary_portal_html_*）
 idf_component_register(SRC_DIRS ${src_dirs} INCLUDE_DIRS ${include_dirs} REQUIRES ${requires}
