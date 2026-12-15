@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import queue
 import threading
 import time
@@ -21,6 +22,8 @@ import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from cloud_store import PERSISTENCE
 
 DASHBOARD_PAGE = Path(__file__).resolve().parent / "web_dashboard" / "index.html"
 
@@ -176,6 +179,9 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(event, dict):
             self._send_json(400, {"ok": False, "error": "not an object"})
             return
+        # Persist first (RDS + REDIS), then broadcast — a slow/failing DB must
+        # not delay viewers, so record_detection is failure-tolerant.
+        PERSISTENCE.record_detection(event)
         HUB.broadcast(event)
         self._send_json(200, {"ok": True})
 
@@ -187,6 +193,12 @@ def main() -> None:
                         help="Shared secret the field computer must send")
     args = parser.parse_args()
     Handler.token = args.upstream_token
+    # Optional persistence: enable by exporting RDS_*/REDIS_* variables in
+    # the systemd unit.  Without them the gateway still serves the dashboard.
+    cfg = {k: v for k, v in os.environ.items()
+           if k.startswith(("RDS_", "REDIS_"))}
+    for note in PERSISTENCE.configure(cfg):
+        print(f"persistence: {note}", flush=True)
     server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
     print(f"cloud gateway listening on 0.0.0.0:{args.port} "
           f"(dashboard + ws + /ingest)", flush=True)
