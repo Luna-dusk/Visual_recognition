@@ -1,0 +1,59 @@
+{
+  "mode": "range_profile_attention_cnn",
+  "pipeline_version": "range_profile_window_local_roi_attention_cnn_v2",
+  "input": {
+    "channels": 2,
+    "window_size": 64,
+    "roi_bins": 7,
+    "description": "ROI magnitude and local-background residual"
+  },
+  "classes": {
+    "0": "无呼吸",
+    "1": "有呼吸"
+  },
+  "threshold": 0.9,
+  "candidate_threshold": 0.4,
+  "validation_selection": {
+    "threshold": 0.4,
+    "fpr": 0.075,
+    "recall": 0.9375,
+    "specificity": 0.925,
+    "target_max_fpr": 0.15,
+    "policy": "prefer_low_false_positive_then_maximize_presence_recall"
+  },
+  "held_out": {
+    "fpr": 0.0,
+    "presence_recall": 0.8166666666666667,
+    "matrix": [
+      [
+        50,
+        0
+      ],
+      [
+        11,
+        49
+      ]
+    ]
+  },
+  "best_epoch": 24,
+  "training": {
+    "epochs_requested": 80,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "positive_weight": 0.5869791507720947,
+    "positive_loss_scale": 0.7,
+    "minimum_confirm_threshold": 0.9,
+    "seed": 42
+  },
+  "split_strategy": "recording_level_stratified_train_validation_test",
+  "counts": {
+    "train_windows": 353,
+    "validation_windows": 88,
+    "test_windows": 110,
+    "skipped_recordings": 1
+  },
+  "tensor_cache": {
+    "path": "C:\\ti\\HAOMIBO\\mmwave_fall\\mmwave_fall\\models\\breathing\\attention_cnn_roi_cache_v2.npz",
+    "status": "cache"
+  }
+}

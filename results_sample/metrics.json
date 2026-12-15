@@ -1,0 +1,156 @@
+{
+  "evaluation_type": "retrospective_recording_diagnostic_not_independent_test",
+  "backend": "torch",
+  "keras_version": "3.14.1",
+  "model_dir": "D:\\项目\\mmwave\\云波安视\\project\\resources\\motion",
+  "artifact_sha256": {
+    "tcn_lstm_model.keras": "75c18d396096d80a6779f706bfc8290c7ea5a0308bf74fc019a93d7417e9d4e7",
+    "tcn_lstm_scaler.pkl": "1ca647fd4cb6309a76251ec9e950c6382867afe1f588e02ca2c4a3b93288ec82",
+    "tcn_lstm_label_encoder.pkl": "c92cc58ed33b44c187b954f43234fe2fb07d113165c8f968d5fc26cee34283db"
+  },
+  "class_order": [
+    "fall",
+    "normal",
+    "sit",
+    "walk"
+  ],
+  "recording_aggregation": "mean sequence probabilities",
+  "sequence_metrics": {
+    "count": 11644,
+    "accuracy": 0.9991411885949846,
+    "confusion_matrix": [
+      [
+        2518,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        2869,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3542,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2705
+      ]
+    ],
+    "per_class": {
+      "fall": {
+        "precision": 1.0,
+        "recall": 0.9960443037974683,
+        "f1-score": 0.9980182322631788,
+        "support": 2528.0
+      },
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2869.0
+      },
+      "sit": {
+        "precision": 0.9971846846846847,
+        "recall": 1.0,
+        "f1-score": 0.9985903580490555,
+        "support": 3542.0
+      },
+      "walk": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2705.0
+      },
+      "accuracy": 0.9991411885949846,
+      "macro avg": {
+        "precision": 0.9992961711711712,
+        "recall": 0.9990110759493671,
+        "f1-score": 0.9991521475780586,
+        "support": 11644.0
+      },
+      "weighted avg": {
+        "precision": 0.999143606419886,
+        "recall": 0.9991411885949846,
+        "f1-score": 0.9991409429209094,
+        "support": 11644.0
+      }
+    }
+  },
+  "recording_metrics": {
+    "count": 730,
+    "accuracy": 0.9986301369863013,
+    "confusion_matrix": [
+      [
+        157,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        180,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        222,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        170
+      ]
+    ],
+    "per_class": {
+      "fall": {
+        "precision": 1.0,
+        "recall": 0.9936708860759493,
+        "f1-score": 0.9968253968253968,
+        "support": 158.0
+      },
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 180.0
+      },
+      "sit": {
+        "precision": 0.9955156950672646,
+        "recall": 1.0,
+        "f1-score": 0.9977528089887641,
+        "support": 222.0
+      },
+      "walk": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 170.0
+      },
+      "accuracy": 0.9986301369863013,
+      "macro avg": {
+        "precision": 0.9988789237668161,
+        "recall": 0.9984177215189873,
+        "f1-score": 0.9986445514535403,
+        "support": 730.0
+      },
+      "weighted avg": {
+        "precision": 0.9986362798697708,
+        "recall": 0.9986301369863013,
+        "f1-score": 0.9986295017724909,
+        "support": 730.0
+      }
+    }
+  }
+}
